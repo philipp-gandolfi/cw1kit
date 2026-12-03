@@ -26,10 +26,10 @@ pip install .
 cw1kit check-export examples/exports/broken-export.jsonl --report export-check.md
 ```
 
-Or install a release with one command and check your own export:
+Or install the release with one command and check your own export:
 
 ```sh
-pip install https://github.com/philipp-gandolfi/cw1kit/releases/download/v0.3.0/cw1kit-0.3.0-py3-none-any.whl
+pip install "git+https://github.com/philipp-gandolfi/cw1kit@v0.3.0"
 cw1kit check-export my-export.jsonl --report export-check.md
 ```
 

@@ -1,0 +1,16 @@
+{
+  "event_id": "0e54e2cc-a07d-5f74-a96a-2d240db4a4ef",
+  "schema_version": "0.1.0",
+  "event_type": "step.exception",
+  "job_key": "J-MODEL-0009",
+  "company_code": "MODEL-A",
+  "product_class": "general_cargo",
+  "step_code": "customs_data",
+  "actor_type": "system",
+  "actor_id": "svc:workflow",
+  "occurred_at": "2026-12-04T07:42:00Z",
+  "reason_code": "MODEL-06",
+  "reason_set_version": "MODEL-RS-1",
+  "reason_family": "compliance_hold",
+  "blocking": true
+}

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+examples/reports/*.md linguist-generated=true
+examples/exports/*.jsonl linguist-generated=true
+tests/golden/** linguist-generated=true

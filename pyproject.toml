@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cw1kit"
+version = "0.3.0"
+requires-python = ">=3.12"
+description = "Checks a freight system's step-event export against an open contract and explains every violation. Code that tests, never code that builds."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Philipp Gandolfi", email = "philipp.gandolfi@gmail.com"}]
+keywords = ["freight-forwarding", "logistics", "conformance-testing", "json-schema", "acceptance-criteria"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = ["jsonschema>=4.23", "pyyaml>=6"]
+
+[project.optional-dependencies]
+http = ["starlette>=0.41", "uvicorn>=0.32"]
+test = ["pytest>=8", "hypothesis>=6"]
+
+[project.urls]
+Homepage = "https://github.com/philipp-gandolfi/cw1kit"
+Source = "https://github.com/philipp-gandolfi/cw1kit"
+"Control Before Scale" = "https://github.com/philipp-gandolfi/control-before-scale"
+
+[project.scripts]
+cw1kit = "cw1kit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cw1kit = ["schemas/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["cw1kit"]
+
+[[tool.mypy.overrides]]
+module = ["jsonschema", "jsonschema.*", "yaml", "yaml.*", "hypothesis", "hypothesis.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

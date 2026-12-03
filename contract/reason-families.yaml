@@ -1,0 +1,33 @@
+# Canonical reason families: the shared spine for every manual touch, override,
+# exception and correction. Source: "From Case Study to Co-Author", chapter 04 and Annex B.
+# Proposal: CargoWise reserves these eight families. Each customer maps its own
+# labels onto them (see reason-code-mapping.template.csv), so customers can be
+# compared without sharing their vocabularies.
+status: PROPOSAL
+contract_version: 0.1.0
+
+families:
+  - code: data_unavailable
+    meaning: Information the step needs is not present or not valid in CargoWise when the step runs.
+    published_example: A rate that is not loaded or has expired.
+  - code: data_conflict
+    meaning: Two sources or two fields disagree, and no written rule decides between them.
+  - code: source_unreadable
+    meaning: The incoming document or message cannot be read with enough confidence to stand behind the value.
+    published_example: An unreadable document.
+  - code: rule_not_met
+    meaning: The data is present, but a business rule is not satisfied, or the rule requires a person to decide this case.
+  - code: external_party
+    meaning: The step waits on, or was changed by, a party outside the forwarder, such as a carrier, a customer or an authority.
+  - code: commercial_override
+    meaning: A person deliberately departs from the rule result for a commercial reason, such as a customer agreement.
+  - code: compliance_hold
+    meaning: A compliance condition holds the step, such as a screening hit or a restricted commodity.
+  - code: system_failed
+    meaning: A system, an interface or an agent failed technically.
+
+rules:
+  - A human completion, an override, an exception and a correction each carry exactly one reason code.
+  - Every reason code belongs to exactly one family under a given reason_set_version.
+  - Renaming or remapping a code creates a new reason_set_version. Earlier events keep their version.
+  - Agent and system completions carry no reason code.

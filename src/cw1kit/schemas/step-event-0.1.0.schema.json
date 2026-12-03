@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kinward:proposal:cw1:step-event:0.1.0",
+  "title": "Step event, default payload (proposal 0.1.0)",
+  "description": "One fact about one process step of one CargoWise job. Append-only. Proposal from Kinward Freight for requirements R6 and R7 (Annex B of 'From Case Study to Co-Author'). WiseTech would own the canonical schema. This is the default payload a registered subscriber receives: additionalProperties is false, so amounts, parties, cargo descriptions, document bodies and free text cannot appear. Status: PROPOSAL.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "schema_version",
+    "event_type",
+    "job_key",
+    "company_code",
+    "product_class",
+    "step_code",
+    "actor_type",
+    "actor_id",
+    "occurred_at"
+  ],
+  "properties": {
+    "event_id": {
+      "description": "Unique and immutable. A new id for every fact, including corrections.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "schema_version": {
+      "description": "Version of this contract. A breaking change is a new major version.",
+      "const": "0.1.0"
+    },
+    "event_type": {
+      "enum": [
+        "step.applicable",
+        "step.completed",
+        "step.override",
+        "step.exception",
+        "step.evidence",
+        "step.corrected"
+      ]
+    },
+    "job_key": {
+      "description": "The CargoWise job identity. Never a customer name.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "company_code": {
+      "description": "The legal entity or branch code already used in CargoWise.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,32}$"
+    },
+    "product_class": {
+      "description": "Reporting class. A customer maps its own product codes onto these before emission. Project is never folded into the standard scope.",
+      "enum": ["general_cargo", "other", "project"]
+    },
+    "step_code": {
+      "description": "One of the eight canonical steps, see steps.yaml.",
+      "enum": [
+        "order_intake",
+        "rate",
+        "carrier_booking",
+        "documents",
+        "status",
+        "customs_data",
+        "invoice",
+        "cost_match"
+      ]
+    },
+    "actor_type": {
+      "description": "Who completed or changed the step. Agent and system are never merged into 'automatic'.",
+      "enum": ["human", "agent", "system"]
+    },
+    "actor_id": {
+      "description": "Role, service or agent. External subscribers never receive a person's name or user id.",
+      "type": "string",
+      "pattern": "^(role|svc|agent):[A-Za-z0-9._-]{1,64}$"
+    },
+    "occurred_at": {
+      "description": "UTC time when it happened, not when it was exported.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$"
+    },
+    "source_lane": {
+      "description": "Where the input came from, where relevant.",
+      "enum": ["edi_api", "portal", "ai_inbox", "carrier_feed", "manual", "workflow"]
+    },
+    "correlation_id": {
+      "description": "Ties a completion to its evidence and to its outbound delivery.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,64}$"
+    },
+    "reason_code": {
+      "description": "The customer's own code from a versioned set.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,32}$"
+    },
+    "reason_set_version": {
+      "description": "Version of the customer's reason set, so a renamed code never rewrites history.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,32}$"
+    },
+    "reason_family": {
+      "description": "Canonical family the customer code maps to, see reason-families.yaml.",
+      "enum": [
+        "data_unavailable",
+        "data_conflict",
+        "source_unreadable",
+        "rule_not_met",
+        "external_party",
+        "commercial_override",
+        "compliance_hold",
+        "system_failed"
+      ]
+    },
+    "evidence_reference": {
+      "description": "Opaque pointer that resolves only inside CargoWise, for an authorized user.",
+      "type": "string",
+      "pattern": "^cw1-ref:[A-Za-z0-9._:/-]{1,128}$"
+    },
+    "applicable": {
+      "description": "step.applicable only: the scope decision.",
+      "type": "boolean"
+    },
+    "rule_version": {
+      "description": "step.applicable only: the version of the rule that decided the scope.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,32}$"
+    },
+    "overrides_event_id": {
+      "description": "step.override only: the completion being overridden.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "blocking": {
+      "description": "step.exception only: whether the exception blocks the job.",
+      "type": "boolean"
+    },
+    "corrects_event_id": {
+      "description": "step.corrected only: the earlier event this one voids. The earlier event is never edited.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    }
+  },
+  "dependentRequired": {
+    "reason_code": ["reason_set_version", "reason_family"]
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "event_type": { "const": "step.applicable" } } },
+      "then": {
+        "required": ["applicable", "rule_version"],
+        "properties": { "actor_type": { "const": "system" } }
+      },
+      "else": { "not": { "anyOf": [ { "required": ["applicable"] }, { "required": ["rule_version"] } ] } }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": { "const": "step.completed" },
+          "actor_type": { "const": "human" }
+        }
+      },
+      "then": { "required": ["reason_code"] }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "step.override" } } },
+      "then": {
+        "required": ["reason_code", "overrides_event_id"],
+        "properties": { "actor_type": { "const": "human" } }
+      },
+      "else": { "not": { "required": ["overrides_event_id"] } }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "step.exception" } } },
+      "then": { "required": ["reason_code", "blocking"] },
+      "else": { "not": { "required": ["blocking"] } }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "step.evidence" } } },
+      "then": { "required": ["evidence_reference"] }
+    },
+    {
+      "if": { "properties": { "event_type": { "const": "step.corrected" } } },
+      "then": { "required": ["corrects_event_id", "reason_code"] },
+      "else": { "not": { "required": ["corrects_event_id"] } }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "522571d5-56d9-5ff4-af35-061538f23bd3",
+  "schema_version": "0.1.0",
+  "event_type": "step.completed",
+  "job_key": "J-MODEL-0002",
+  "company_code": "MODEL-A",
+  "product_class": "general_cargo",
+  "step_code": "rate",
+  "actor_type": "human",
+  "actor_id": "role:operator",
+  "occurred_at": "2026-12-01T09:14:00+01:00",
+  "reason_code": "MODEL-01",
+  "reason_set_version": "MODEL-RS-1",
+  "reason_family": "rule_not_met",
+  "source_lane": "manual"
+}

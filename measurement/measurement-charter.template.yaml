@@ -1,0 +1,26 @@
+# Measurement charter: signed by both sides before the first release (paper, chapter 06).
+# It freezes what counts, so that a change of scope produces an explained comparison,
+# not an unexplained improvement in the trend. Every value is OPEN until agreed.
+status: TEMPLATE
+charter_version: OPEN
+signed_by: {kinward: OPEN, wisetech: OPEN}
+effective_from: OPEN
+
+frozen:
+  step_definitions: contract/steps.yaml, contract version 0.1.0
+  measure_definitions: measurement/measures.yaml, definition version 1
+  eligible_population: OPEN    # which jobs, products, branches and services are in scope
+  cohort_rule: OPEN            # which job date puts a job into an ISO week
+  weekly_cutoff: OPEN          # day and time, with the time zone of the branch
+  unfinished_work_rule: OPEN   # how a step still open at the cutoff is counted
+  product_class_mapping: OPEN  # customer product codes onto general_cargo, other, project
+  applicability_rules: OPEN    # which steps apply to which product class, with rule versions
+  evidence_sources: OPEN       # which records prove a completion and its actor type
+  correction_treatment: measurement/touchless-measure.md, section 2, unless changed here
+  service_check_definitions: {errors: OPEN, invoice_lag: OPEN}
+  reason_set: OPEN             # customer reason set version and its mapping to the canonical families
+
+roles:
+  reconciles_the_result: OPEN
+  may_change_the_method: OPEN
+  change_procedure: a change is a new charter version with an effective date and an explained comparison

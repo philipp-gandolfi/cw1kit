@@ -1,0 +1,13 @@
+{
+  "event_id": "3f261c80-4056-5806-b144-9d4b4d10c977",
+  "schema_version": "0.1.0",
+  "event_type": "step.evidence",
+  "job_key": "J-MODEL-0003",
+  "company_code": "MODEL-A",
+  "product_class": "general_cargo",
+  "step_code": "documents",
+  "actor_type": "human",
+  "actor_id": "role:operator",
+  "occurred_at": "2026-12-02T07:28:00Z",
+  "evidence_reference": "cw1-ref:MODEL/J3/doc-a"
+}

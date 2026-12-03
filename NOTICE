@@ -1,0 +1,15 @@
+cw1kit
+Copyright 2026 Gandolfi Insight, Pratteln, Switzerland
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). The license covers this whole
+repository: the code, the step-event contract in contract/, the example exports and reports in
+examples/, the test data in tests/golden/ and the charter template in measurement/.
+
+This repository continues the conformance kit of Control Before Scale (module M09, Edition 1.0,
+December 2026, https://github.com/philipp-gandolfi/control-before-scale). Edition 1.0 contains
+cw1kit 0.2.0.
+
+All data in this repository is synthetic and marked MODEL. Kinward Freight is a fictional company.
+
+Not affiliated with or endorsed by WiseTech Global. CargoWise and eAdaptor are trademarks of
+WiseTech Global.

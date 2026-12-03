@@ -1,0 +1,3 @@
+customer_code,customer_label,reason_family,reason_set_version,active_from,active_to,note
+EXAMPLE-1,Rate not loaded or expired,data_unavailable,EXAMPLE,,,Published example from the paper. Kinward Freight supplies its own codes and labels in the working session.
+EXAMPLE-2,Document unreadable,source_unreadable,EXAMPLE,,,Published example from the paper. Kinward Freight supplies its own codes and labels in the working session.

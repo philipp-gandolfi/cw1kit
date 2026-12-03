@@ -1,0 +1,12 @@
+iso_week,company_code,scope,jobs,applicable_steps,touchless,manual,unknown,not_applicable,touchless_by_agent,touchless_by_system,touchless_rate_pct,evidence_coverage_pct,correction_upgrades,open_exceptions
+2026-W49,MODEL-A,all_standard,11,87,79,6,2,1,11,68,90.8,97.7,1,1
+2026-W49,MODEL-A,general_cargo,9,71,64,5,2,1,8,56,90.1,97.2,1,1
+2026-W49,MODEL-A,other,2,16,15,1,0,0,3,12,93.8,100.0,0,0
+2026-W49,MODEL-A,project,1,7,5,2,0,1,1,4,71.4,100.0,0,0
+2026-W49,MODEL-B,all_standard,2,16,15,1,0,0,1,14,93.8,100.0,0,0
+2026-W49,MODEL-B,general_cargo,2,16,15,1,0,0,1,14,93.8,100.0,0,0
+2026-W49,MODEL-B,project,1,8,7,1,0,0,1,6,87.5,100.0,0,0
+2026-W49,ALL_BRANCHES,all_standard,13,103,94,7,2,1,12,82,91.3,98.1,1,1
+2026-W49,ALL_BRANCHES,general_cargo,11,87,79,6,2,1,9,70,90.8,97.7,1,1
+2026-W49,ALL_BRANCHES,other,2,16,15,1,0,0,3,12,93.8,100.0,0,0
+2026-W49,ALL_BRANCHES,project,2,15,12,3,0,1,2,10,80.0,100.0,0,0

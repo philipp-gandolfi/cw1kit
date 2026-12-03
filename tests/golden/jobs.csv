@@ -1,0 +1,17 @@
+job_key,company_code,product_class,cohort_date,case_note
+J-MODEL-0001,MODEL-A,general_cargo,2026-12-01,C01 agent completion; C02 system completion
+J-MODEL-0002,MODEL-A,general_cargo,2026-12-01,C03 a person approves this particular step
+J-MODEL-0003,MODEL-A,general_cargo,2026-12-02,C04 three touches by a person on one step
+J-MODEL-0004,MODEL-A,general_cargo,2026-12-02,C05 no completion record on one step
+J-MODEL-0005,MODEL-A,general_cargo,2026-12-03,C06 a person overrides an agent completion
+J-MODEL-0006,MODEL-A,general_cargo,2026-12-03,C07 one step not applicable by rule
+J-MODEL-0007,MODEL-A,other,2026-12-03,C09 exception then agent completion; product class other
+J-MODEL-0008,MODEL-A,other,2026-12-04,C10 exception then completion by a person
+J-MODEL-0009,MODEL-A,general_cargo,2026-12-04,C11 open blocking compliance exception
+J-MODEL-0010,MODEL-A,project,2026-12-04,C12 project job measured on its own
+J-MODEL-0011,MODEL-A,general_cargo,2026-12-05,C13 correction voids a system completion; person completes
+J-MODEL-0012,MODEL-A,general_cargo,2026-12-05,C14 correction voids a misattributed human completion (upgrade reported)
+J-MODEL-0013,MODEL-A,general_cargo,2026-11-29,C15 cohort date in 2026-W48; excluded from 2026-W49
+J-MODEL-0014,MODEL-B,general_cargo,2026-12-01,C16 second branch; C17 a person attaches a document
+J-MODEL-0015,MODEL-B,general_cargo,2026-12-02,"C18 agent completes, system re-completes"
+J-MODEL-0016,MODEL-B,project,2026-12-06,C12 project job in the second branch

@@ -1,0 +1,64 @@
+# Default grant for a customer program subscribing to CargoWise (R7).
+# Source: "From Case Study to Co-Author", chapter 04 (boundary test) and Annex B.
+# Principle: CargoWise holds the freight and emits; the customer's workspace holds
+# the program and only subscribes. The event is the whole interface between them.
+status: PROPOSAL
+contract_version: 0.1.0
+
+boundary_test:
+  - If a field describes the shipment, it belongs in CargoWise and may be emitted.
+  - If a field describes the change program, it stays outside CargoWise and may only subscribe.
+  - If a tool needs both in one writable store, the request is for a second system and is declined.
+
+subscription:
+  default: none                      # a subscriber is an explicit grant
+  subscriber_registry: required      # subscribers are named; an unregistered destination receives nothing
+  delivery_failure: visible to the subscriber's owner
+  job_never_waits_for_subscriber: true
+  ordering: per job and step by occurred_at; consumers must tolerate redelivery and deduplicate on event_id
+  watermark: a monotonic position per subscription, so a subscriber can see when it has fallen behind
+  channels:
+    preferred: a supported outbound channel named by WiseTech, such as eAdaptor Next
+    bridge: a scheduled file with the same schema and schema_version, while the outbound grant is pending
+  transport_mapping: WiseTech decides how the envelope maps onto its message formats
+
+default_grant:
+  messages:
+    - kind: step event
+      shape: step-event.schema.json
+    - kind: measure result
+      fields: [measure_id, definition_version, company_code, product_scope, iso_week, numerator, denominator, value, evidence_coverage]
+      shape: OPEN, to be designed by WiseTech
+    - kind: exception state
+      fields: [job_key, step_code, opened_at, closed_at, reason_family]
+      shape: OPEN, to be designed by WiseTech
+    - kind: document and compliance check state
+      fields: [job_key, check_or_document_type, state, changed_at]
+      shape: OPEN, to be designed by WiseTech
+    - kind: rate state
+      fields: [job_key, step_code, state, changed_at]
+      states: [approved, expired, absent, overridden]
+      excludes: the rate amount
+      shape: OPEN, to be designed by WiseTech
+
+refused_on_default_grant:
+  - parties and party names
+  - buy amounts, sell amounts, prices and invoice totals
+  - cargo descriptions
+  - invoices and document bodies
+  - free-text notes and customer messages
+  - person names and personal user ids
+  - any write-back that would let a program tool create or change a shipment, a rate or a posting
+
+wider_grant:
+  form: a separate subscription
+  justification: field by field, with an owner on each side
+  review: security review before activation
+
+security_review_first_workshop:
+  - Subscriber identity, authentication and revocation
+  - Least-privilege scope per subscriber; default payload only
+  - Evidence references resolve only inside CargoWise, for an authorized user
+  - Retention of events at the subscriber and deletion on revocation
+  - Logging of grants and of every change to a grant
+  - Behavior on schema change: breaking change means new major version, parallel delivery during migration

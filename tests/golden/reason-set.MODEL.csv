@@ -1,0 +1,10 @@
+customer_code,customer_label,reason_family,reason_set_version
+MODEL-01,Case requires individual approval,rule_not_met,MODEL-RS-1
+MODEL-02,Rate not loaded or expired,data_unavailable,MODEL-RS-1
+MODEL-03,Document unreadable,source_unreadable,MODEL-RS-1
+MODEL-04,Carrier did not confirm,external_party,MODEL-RS-1
+MODEL-05,Cost outside tolerance,rule_not_met,MODEL-RS-1
+MODEL-06,Screening hit unresolved,compliance_hold,MODEL-RS-1
+MODEL-07,Customer agreement overrides rule,commercial_override,MODEL-RS-1
+MODEL-08,Interface or agent failure,system_failed,MODEL-RS-1
+MODEL-09,Sources disagree,data_conflict,MODEL-RS-1

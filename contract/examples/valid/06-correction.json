@@ -1,0 +1,16 @@
+{
+  "event_id": "35310a97-2f7d-537b-913b-291b9f48bb04",
+  "schema_version": "0.1.0",
+  "event_type": "step.corrected",
+  "job_key": "J-MODEL-0011",
+  "company_code": "MODEL-A",
+  "product_class": "general_cargo",
+  "step_code": "order_intake",
+  "actor_type": "system",
+  "actor_id": "svc:workflow",
+  "occurred_at": "2026-12-05T07:14:00Z",
+  "reason_code": "MODEL-09",
+  "reason_set_version": "MODEL-RS-1",
+  "reason_family": "data_conflict",
+  "corrects_event_id": "61600d42-25b9-5d0a-a666-2cd5a7610d50"
+}

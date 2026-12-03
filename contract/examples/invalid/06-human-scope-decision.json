@@ -1,0 +1,14 @@
+{
+  "event_id": "d00ca116-e010-59ab-b131-94fdc7f2ca16",
+  "schema_version": "0.1.0",
+  "event_type": "step.applicable",
+  "job_key": "J-MODEL-0006",
+  "company_code": "MODEL-A",
+  "product_class": "general_cargo",
+  "step_code": "customs_data",
+  "actor_type": "human",
+  "actor_id": "role:operator",
+  "occurred_at": "2026-12-03T07:42:00Z",
+  "applicable": false,
+  "rule_version": "MODEL-SCOPE-1"
+}

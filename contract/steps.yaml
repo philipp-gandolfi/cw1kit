@@ -1,0 +1,65 @@
+# The eight canonical process steps of a forwarding job.
+# Source: "From Case Study to Co-Author", Exhibit 9 and R6 acceptance criterion 1;
+# Run It Like a Shipment, Edition 1.0, chapter 2.
+# Proposal: WiseTech owns the canonical step codes. The customer decides which
+# steps apply to which product, by rule (event step.applicable with rule_version).
+status: PROPOSAL
+contract_version: 0.1.0
+unit_of_measurement: step   # never the shipment: one job has up to eight measured steps
+
+steps:
+  - code: order_intake
+    name: Order intake
+    touchless_means: The job was created or updated from a received message, with no human rewrite of a confirmed field.
+    completion_event: Order accepted into job
+    primary_requirement: R1
+  - code: rate
+    name: Rate
+    touchless_means: The rate on the job came from an approved live row valid on the job date.
+    completion_event: Rate applied from live store
+    primary_requirement: R2
+  - code: carrier_booking
+    name: Carrier booking
+    touchless_means: The booking was sent and confirmed without manual re-entry.
+    completion_event: Booking confirmed
+    primary_requirement: R6
+  - code: documents
+    name: Documents
+    touchless_means: The required documents were produced or ingested and matched without retyping.
+    completion_event: Document ready
+    primary_requirement: R6
+  - code: status
+    name: Status
+    touchless_means: The agreed milestones arrived from a carrier or system feed.
+    completion_event: Milestone recorded
+    primary_requirement: R6
+  - code: customs_data
+    name: Customs data
+    touchless_means: The declaration data set was built from the job and passed its checks.
+    completion_event: Customs data ready
+    primary_requirement: R8
+  - code: invoice
+    name: Invoice
+    touchless_means: The customer invoice was raised from the job's charges without manual editing.
+    completion_event: Invoice issued
+    primary_requirement: R6
+  - code: cost_match
+    name: Cost match
+    touchless_means: Supplier costs were matched to accruals within tolerance.
+    completion_event: Cost matched
+    primary_requirement: R4
+
+product_classes:
+  general_cargo: Standard product. Counted in the standard scope.
+  other: Standard product outside general cargo. Counted in the standard scope.
+  project: Project logistics. Measured on its own, never folded into the standard scope (R8).
+reporting_scopes:
+  all_standard: [general_cargo, other]
+  general_cargo: [general_cargo]
+  other: [other]
+  project: [project]
+
+actor_types:
+  human: A person completed or changed the step, including approving this particular case.
+  agent: An AI agent completed the step under standing authority. Its owner is a named person.
+  system: A rule, workflow, interface or feed completed the step.

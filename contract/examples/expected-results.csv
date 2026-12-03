@@ -1,0 +1,16 @@
+file,expected_result,reason
+01-human-completion-without-reason.json,reject,"A human completion must carry a reason code (R6 AC3)."
+02-agent-and-system-merged.json,reject,"actor_type must be human, agent or system; 'automatic' is not allowed (R6 AC2)."
+03-amount-in-payload.json,reject,"Commercial amounts are refused on the default grant (R7 AC3)."
+04-person-name-as-actor.json,reject,"External subscribers receive a role, service or agent, never a person's name."
+05-local-time.json,reject,"occurred_at must be UTC (Z)."
+06-human-scope-decision.json,reject,"A scope decision comes from a rule (actor_type system); a person cannot mark a step not applicable."
+07-override-without-target.json,reject,"An override must cite the completion it overrides."
+08-free-text-note.json,reject,"Free-text notes are refused on the default grant."
+01-agent-completion.json,accept,Valid under step-event.schema.json
+02-human-completion-with-reason.json,accept,Valid under step-event.schema.json
+03-override.json,accept,Valid under step-event.schema.json
+04-blocking-exception.json,accept,Valid under step-event.schema.json
+05-not-applicable-by-rule.json,accept,Valid under step-event.schema.json
+06-correction.json,accept,Valid under step-event.schema.json
+07-evidence.json,accept,Valid under step-event.schema.json

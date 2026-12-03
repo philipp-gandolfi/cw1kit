@@ -1,0 +1,14 @@
+{
+  "event_id": "f01e5013-b75c-57f3-85d9-2e98fa277f83",
+  "schema_version": "0.1.0",
+  "event_type": "step.applicable",
+  "job_key": "J-MODEL-0006",
+  "company_code": "MODEL-A",
+  "product_class": "general_cargo",
+  "step_code": "customs_data",
+  "actor_type": "system",
+  "actor_id": "svc:workflow",
+  "occurred_at": "2026-12-03T07:42:00Z",
+  "applicable": false,
+  "rule_version": "MODEL-SCOPE-1"
+}

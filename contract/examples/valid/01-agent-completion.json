@@ -1,0 +1,14 @@
+{
+  "event_id": "e19de1f8-c4c5-5501-9da7-5490d6d7b3fa",
+  "schema_version": "0.1.0",
+  "event_type": "step.completed",
+  "job_key": "J-MODEL-0001",
+  "company_code": "MODEL-A",
+  "product_class": "general_cargo",
+  "step_code": "order_intake",
+  "actor_type": "agent",
+  "actor_id": "agent:intake-reader",
+  "occurred_at": "2026-12-01T07:07:00Z",
+  "source_lane": "ai_inbox",
+  "evidence_reference": "cw1-ref:MODEL/J1/intake-src"
+}

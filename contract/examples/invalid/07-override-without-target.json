@@ -1,0 +1,15 @@
+{
+  "event_id": "1b5517a3-6eb4-5d48-a866-88b95435c1e6",
+  "schema_version": "0.1.0",
+  "event_type": "step.override",
+  "job_key": "J-MODEL-0005",
+  "company_code": "MODEL-A",
+  "product_class": "general_cargo",
+  "step_code": "invoice",
+  "actor_type": "human",
+  "actor_id": "role:operator",
+  "occurred_at": "2026-12-03T07:56:00Z",
+  "reason_code": "MODEL-07",
+  "reason_set_version": "MODEL-RS-1",
+  "reason_family": "commercial_override"
+}

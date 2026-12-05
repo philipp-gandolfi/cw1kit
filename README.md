@@ -8,6 +8,10 @@ Status: `alpha` · Apache 2.0 · Python 3.12 or later · Part of [Control Before
 
 ## Try it in five minutes
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/philipp-gandolfi/cw1kit?quickstart=1)
+
+**No install:** open a codespace, wait until the terminal is ready (about two minutes), then run `cw1kit check-export examples/exports/broken-export.jsonl --report export-check.md`. A codespace runs on the free monthly hours of your own GitHub account.
+
 With [uv](https://docs.astral.sh/uv/):
 
 ```sh

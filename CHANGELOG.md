@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New command `cw1kit handover`: names every job where the order or the rate changed after the booking, the documents, the customs data or the invoice were completed, and the later step was not done again. Exceptions and evidence events do not change the governing version. It also names open handovers: an order intake completed while no booking, documents, customs data or invoice event follows within 24 hours (`--max-hours`, judged at the latest event or `--as-of`). New synthetic export `examples/exports/handover-gap-export.jsonl` shows one. Eleven new tests.
+
 ## 0.3.0 · 3 December 2026
 
 - New command `cw1kit check-export`: checks one JSONL export and writes a readable report with line, field, rule and what the contract expects. The report never copies a rejected value.

@@ -63,21 +63,22 @@ A freight forwarder's core system records every step of a job: order intake, rat
 | `cw1kit diff` | Parallel run: a system's own step results against the oracle, case by case |
 | `cw1kit compat` | Classifies the changes between two schema versions and checks the version bump |
 | `cw1kit props` | Runs 14 metamorphic invariants on seeded synthetic histories |
+| `cw1kit handover` | Finds later steps (booking, documents, customs data, invoice) still built on a superseded order or rate, so someone decides which version governs, and orders that sales has taken while no later step has started after 24 hours (`--max-hours`) |
 
 The contract is the step-event schema 0.1.0 in [`contract/`](contract/): JSON Schema 2020-12, eight canonical steps, six event types and a default payload policy without amounts, currencies, e-mail addresses, phone numbers or names. The package ships the same schema, so `check-export` needs no path. A test keeps both copies identical.
 
 ## Run the tests
 
 ```sh
-uv run --extra test pytest                # 314 tests pass, 1 skipped without the optional HTTP extra
-uv run --extra test --extra http pytest   # 315 tests
+uv run --extra test pytest                # 325 tests pass, 1 skipped without the optional HTTP extra
+uv run --extra test --extra http pytest   # 326 tests
 ```
 
 With pip: `pip install -e ".[test]"` and then `pytest`. GitHub Actions runs Ruff, mypy in strict mode, the full suite on Python 3.12 and 3.13, and both example exports on every push.
 
 ## Status: alpha
 
-The kit is tested end to end on synthetic data: 315 automated tests, including mutation tests that show the invariants catch seven deliberately broken measures. It has not been run against a live export from a production system. The contract is a proposal at version 0.1.0, so fields can still change.
+The kit is tested end to end on synthetic data: 326 automated tests, including mutation tests that show the invariants catch seven deliberately broken measures. It has not been run against a live export from a production system. The contract is a proposal at version 0.1.0, so fields can still change.
 
 ## Where it comes from
 

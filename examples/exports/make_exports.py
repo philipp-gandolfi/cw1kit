@@ -1,9 +1,10 @@
-"""Write the two example exports in this folder.
+"""Write the three example exports in this folder.
 
 Both files hold fictional step events (MODEL) for Kinward Freight, the fictional forwarder of
 Control Before Scale. valid-export.jsonl follows the step-event contract 0.1.0.
 broken-export.jsonl repeats a similar job with six deliberate faults, one per line, so the
-report shows each rule the kit enforces. Run from the repository root:
+report shows each rule the kit enforces. handover-gap-export.jsonl shows an order that sales
+has taken and operations has not picked up. Run from the repository root:
 
     python examples/exports/make_exports.py
 """
@@ -195,6 +196,54 @@ def broken_export() -> list[dict[str, object]]:
     ]
 
 
+def handover_gap_export() -> list[dict[str, object]]:
+    """Two jobs: in J-MODEL-0103 sales took the order and no later step ever started;
+    J-MODEL-0104 is the normal case, with the booking started within the hour."""
+    gap, ok = "J-MODEL-0103", "J-MODEL-0104"
+    return [
+        event(
+            gap,
+            1,
+            event_type="step.completed",
+            step_code="order_intake",
+            actor_type="system",
+            actor_id="svc:sales-order",
+            occurred_at="2026-12-02T15:40:00Z",
+            source_lane="workflow",
+        ),
+        event(
+            gap,
+            2,
+            event_type="step.completed",
+            step_code="rate",
+            actor_type="system",
+            actor_id="svc:rate-engine",
+            occurred_at="2026-12-02T15:44:00Z",
+            source_lane="workflow",
+        ),
+        event(
+            ok,
+            1,
+            event_type="step.completed",
+            step_code="order_intake",
+            actor_type="system",
+            actor_id="svc:sales-order",
+            occurred_at="2026-12-04T08:10:00Z",
+            source_lane="workflow",
+        ),
+        event(
+            ok,
+            2,
+            event_type="step.completed",
+            step_code="carrier_booking",
+            actor_type="system",
+            actor_id="svc:booking",
+            occurred_at="2026-12-04T08:55:00Z",
+            source_lane="carrier_feed",
+        ),
+    ]
+
+
 def write(name: str, events: list[dict[str, object]]) -> None:
     text = "".join(json.dumps(item, ensure_ascii=False) + "\n" for item in events)
     (HERE / name).write_text(text, encoding="utf-8")
@@ -203,4 +252,5 @@ def write(name: str, events: list[dict[str, object]]) -> None:
 if __name__ == "__main__":
     write("valid-export.jsonl", valid_export())
     write("broken-export.jsonl", broken_export())
-    print("wrote valid-export.jsonl and broken-export.jsonl")
+    write("handover-gap-export.jsonl", handover_gap_export())
+    print("wrote valid-export.jsonl, broken-export.jsonl and handover-gap-export.jsonl")

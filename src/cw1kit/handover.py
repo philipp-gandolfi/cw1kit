@@ -1,4 +1,7 @@
-"""Stale handovers: a downstream step still rests on a superseded version of an upstream step.
+"""Handovers between steps: stale ones and open ones.
+
+Stale: a downstream step still rests on a superseded version of an upstream step.
+Open: the order was taken (sales is done) but no later step has started (operations is not).
 
 When the order or the rate changes after the booking, the documents, the customs data or the
 invoice were completed, someone has to decide which version governs and redo the later step.
@@ -12,7 +15,7 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from cw1kit.model import Event, dedupe
 
@@ -70,3 +73,40 @@ def stale_handovers(events: Iterable[Event]) -> list[StaleHandover]:
                         )
                     )
     return sorted(found, key=lambda s: (s.job_key, s.upstream_step, s.downstream_step))
+
+
+@dataclass(frozen=True, slots=True)
+class OpenHandover:
+    job_key: str
+    order_completed_at: datetime
+    hours_waiting: float
+
+
+def open_handovers(
+    events: Iterable[Event], as_of: datetime | None = None, max_hours: float = 24.0
+) -> list[OpenHandover]:
+    """Jobs whose order intake is complete while no downstream step has any event yet.
+
+    `as_of` defaults to the latest event in the input, so a file gives the same answer
+    whenever it is checked. A job counts only after `max_hours` without a downstream event.
+    """
+    events = dedupe(events)
+    if not events:
+        return []
+    now = as_of or max(e.occurred_at for e in events)
+    downstream = set(DEPENDS["order_intake"])
+    by_job: dict[str, list[Event]] = defaultdict(list)
+    for event in events:
+        by_job[event.job_key].append(event)
+    found = []
+    for job_key, history in sorted(by_job.items()):
+        intake = [
+            e for e in history if e.step_code == "order_intake" and e.event_type == "step.completed"
+        ]
+        if not intake or any(e.step_code in downstream for e in history):
+            continue
+        first = min(e.occurred_at for e in intake)
+        waiting = now - first
+        if waiting > timedelta(hours=max_hours):
+            found.append(OpenHandover(job_key, first, round(waiting.total_seconds() / 3600, 1)))
+    return found

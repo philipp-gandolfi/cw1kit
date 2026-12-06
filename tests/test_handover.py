@@ -80,3 +80,37 @@ def test_exceptions_and_evidence_do_not_change_the_version() -> None:
 def test_cli_on_the_valid_example_export() -> None:
     export = Path(__file__).parents[1] / "examples/exports/valid-export.jsonl"
     assert main(["handover", str(export)]) == 0
+
+
+def test_open_handover_after_the_limit_only() -> None:
+    from cw1kit.handover import open_handovers
+
+    events = [ev(1, "order_intake", 0), ev(2, "rate", 5)]
+    assert open_handovers(events, START + timedelta(hours=23)) == []
+    (gap,) = open_handovers(events, START + timedelta(hours=25))
+    assert gap.job_key == "J1" and gap.hours_waiting == 25.0
+
+
+def test_any_downstream_event_closes_the_gap() -> None:
+    from cw1kit.handover import open_handovers
+
+    events = [ev(1, "order_intake", 0), ev(2, "carrier_booking", 30, "step.started")]
+    assert open_handovers(events, START + timedelta(hours=48)) == []
+
+
+def test_no_order_no_gap() -> None:
+    from cw1kit.handover import open_handovers
+
+    assert open_handovers([ev(1, "rate", 0)], START + timedelta(hours=48)) == []
+    assert open_handovers([]) == []
+
+
+def test_handover_gap_export_validates_and_shows_one_gap(capsys) -> None:  # type: ignore[no-untyped-def]
+    export = Path(__file__).parents[1] / "examples/exports/handover-gap-export.jsonl"
+    assert main(["check-export", str(export)]) == 0
+    capsys.readouterr()
+    assert main(["handover", str(export)]) == 1
+    out = capsys.readouterr().out
+    assert "J-MODEL-0103: order taken 2026-12-02 15:40Z" in out
+    assert "J-MODEL-0104" not in out
+    assert "0 stale handovers, 1 open handovers" in out

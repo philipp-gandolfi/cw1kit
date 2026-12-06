@@ -8,7 +8,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from cw1kit import compat, contract, diff, invariants, measure, synth
+from cw1kit import compat, contract, diff, handover, invariants, measure, synth
 from cw1kit import report as export_report
 from cw1kit.model import load_events, load_jobs
 
@@ -85,6 +85,18 @@ def _props(args: argparse.Namespace) -> int:
     return 1 if failures else 0
 
 
+def _handover(args: argparse.Namespace) -> int:
+    stale = handover.stale_handovers(load_events(Path(args.events)))
+    for s in stale:
+        print(
+            f"{s.job_key}: {s.downstream_step} was last done {s.last_done_at:%Y-%m-%d %H:%M}Z, "
+            f"before {s.upstream_step} changed at {s.changed_at:%Y-%m-%d %H:%M}Z "
+            f"(event {s.change_event_id}); redo it or record which version governs"
+        )
+    print(f"{len(stale)} stale handovers")
+    return 1 if stale else 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="cw1kit", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -118,6 +130,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     p.add_argument("--old-version")
     p.add_argument("--new-version")
     p.set_defaults(func=_compat)
+    p = sub.add_parser(
+        "handover", help="find later steps still built on a superseded order or rate"
+    )
+    p.add_argument("events")
+    p.set_defaults(func=_handover)
     p = sub.add_parser("props", help="run the metamorphic invariants on synthetic histories")
     p.add_argument("--runs", type=int, default=200)
     p.add_argument("--jobs", type=int, default=12)
